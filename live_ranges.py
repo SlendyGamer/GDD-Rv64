@@ -19,7 +19,7 @@ def build_live_ranges(cfg, points):
             vizinhos[i, "after", v] = set()
         
         # Liga as duas fases quando o mesmo valor atravessa
-        for v in (antes && depois) - definidos:
+        for v in (antes & depois) - definidos:
             origem = (i, "before", v)
             destino = (i, "after", v)
             vizinhos[origem].add(destino)
@@ -36,8 +36,8 @@ def build_live_ranges(cfg, points):
 
             for j in sucessores:
                 for v in points.after[i] & points.before[j]:
-                    origem = (i, "before", v)
-                    destino = (j, "after", v)
+                    origem = (i, "after", v)
+                    destino = (j, "before", v)
                     vizinhos[origem].add(destino)
                     vizinhos[destino].add(origem)
     
@@ -50,14 +50,14 @@ def build_live_ranges(cfg, points):
         
         # Cada componente conexo recebe um LR
         lr = ir.VReg(cfg.function.function, next_id)
-        next_id++
+        next_id += 1
         ranges[ponto] = lr
         pilha = [ponto]
 
         while pilha:
             atual = pilha.pop()
             for vizinho in vizinhos[atual]:
-                if vizinhos not in ranges:
+                if vizinho not in ranges:
                     ranges[vizinho] = lr
                     pilha.append(vizinho)
     
