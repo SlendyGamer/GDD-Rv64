@@ -6,12 +6,13 @@ def _simplify(graph, k, trace):
     resto = set(graph)
     pilha = []
     while resto:
-        low = [no for no in resto if grau[no] < k]
+        ativos = [no for no in graph if no in resto]
+        low = [no for no in ativos if grau[no] < k]
         potential = not low
         if low:
-            no = min(low, key=lambda n: n.id)
+            no = low[0]
         else:
-            no = max(resto, key=lambda n: (grau[n], -n.id))
+            no = max(ativos, key=lambda n: grau[n])
         pilha.append(no)
         resto.remove(no)
         if trace is not None:
